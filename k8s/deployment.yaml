@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-api-deployment
+  labels:
+    app: llm-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: llm-api
+  template:
+    metadata:
+      labels:
+        app: llm-api
+    spec:
+      containers:
+      - name: llm-api
+        image: your-registry/llm-api:latest # REPLACE with your actual image
+        ports:
+        - containerPort: 8080 # Standard ASP.NET Core port
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Production"
+        - name: AnthropicApiKey
+          valueFrom:
+            secretKeyRef:
+              name: anthropic-api-key
+              key: api-key
