@@ -8,11 +8,14 @@ export function Sidebar({
   onClearHistory,
   isOpen,
   onClose,
+  onNavigate,
 }) {
   return (
     <aside
+      id="workspace-sidebar"
       className={`sidebar ${isOpen ? 'sidebar--open' : ''}`}
       aria-label="Prompt history and workspace navigation"
+      aria-hidden={!isOpen}
     >
       <div className="sidebar__header">
         <div className="brand">
@@ -45,7 +48,7 @@ export function Sidebar({
           className="btn btn--secondary btn--full"
           onClick={() => {
             onNewPrompt();
-            onClose();
+            onNavigate();
           }}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -84,7 +87,7 @@ export function Sidebar({
                     className={`history-item ${isActive ? 'history-item--active' : ''}`}
                     onClick={() => {
                       onSelectRun(run.id);
-                      onClose();
+                      onNavigate();
                     }}
                     aria-current={isActive ? 'true' : undefined}
                   >

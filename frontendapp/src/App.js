@@ -11,7 +11,9 @@ function App() {
   const [runs, setRuns] = useState([]);
   const [activeRunId, setActiveRunId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 768 : true
+  );
 
   const activeRun = runs.find((run) => run.id === activeRunId) || null;
 
@@ -84,6 +86,12 @@ function App() {
     setActiveRunId(null);
   };
 
+  const handleSidebarNavigate = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setSidebarOpen(false);
+    }
+  };
+
   return (
     <div className="app-shell">
       {sidebarOpen && (
@@ -102,6 +110,7 @@ function App() {
         onClearHistory={handleClearHistory}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        onNavigate={handleSidebarNavigate}
       />
 
       <div className="main-area">
@@ -110,11 +119,15 @@ function App() {
             <button
               type="button"
               className="icon-btn topbar__menu-btn"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open history sidebar"
+              onClick={() => setSidebarOpen((open) => !open)}
+              aria-expanded={sidebarOpen}
+              aria-controls="workspace-sidebar"
+              aria-label={sidebarOpen ? 'Hide history sidebar' : 'Show history sidebar'}
+              title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+                <path d="M6 2.5V13.5" stroke="currentColor" strokeWidth="1.4" />
               </svg>
             </button>
             <div>

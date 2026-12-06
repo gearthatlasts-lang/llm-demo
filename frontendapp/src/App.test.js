@@ -75,3 +75,19 @@ test('starter prompt chip populates textarea', () => {
     'Draft a 3-step onboarding workflow for B2B SaaS customers'
   );
 });
+
+test('toggles sidebar visibility on and off', () => {
+  render(<App />);
+  const toggleBtn = screen.getByRole('button', { name: /Hide history sidebar/i });
+  expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
+
+  fireEvent.click(toggleBtn);
+  const showBtn = screen.getByRole('button', { name: /Show history sidebar/i });
+  expect(showBtn).toHaveAttribute('aria-expanded', 'false');
+
+  fireEvent.click(showBtn);
+  expect(screen.getByRole('button', { name: /Hide history sidebar/i })).toHaveAttribute(
+    'aria-expanded',
+    'true'
+  );
+});

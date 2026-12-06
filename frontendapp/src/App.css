@@ -12,12 +12,16 @@
 .sidebar {
   width: 17rem;
   flex-shrink: 0;
-  display: flex;
+  display: none;
   flex-direction: column;
   background-color: var(--bg-surface);
   border-right: 1px solid var(--border-default);
   padding: 1rem;
   gap: 1rem;
+}
+
+.sidebar--open {
+  display: flex;
 }
 
 .sidebar__header {
@@ -176,7 +180,11 @@
 }
 
 .topbar__menu-btn {
-  display: none;
+  display: inline-flex;
+}
+
+.topbar__menu-btn:hover {
+  background-color: var(--bg-subtle);
 }
 
 .topbar__title {
@@ -586,17 +594,20 @@
   }
 
   .sidebar {
+    display: flex;
     position: fixed;
     top: 0;
     bottom: 0;
     left: 0;
     z-index: 30;
+    visibility: hidden;
     transform: translateX(-100%);
-    transition: transform 0.18s ease;
+    transition: transform 0.18s ease, visibility 0.18s ease;
     box-shadow: var(--shadow-sm);
   }
 
   .sidebar--open {
+    visibility: visible;
     transform: translateX(0);
   }
 
